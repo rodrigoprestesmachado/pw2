@@ -1,69 +1,104 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script
-	src="https://cdn.jsdelivr.net/npm/quizdown@latest/public/build/quizdown.js">
-	</script>
-	<script>quizdown.init();</script>
-    <title>Jaeger e GrayLog</title>
+    <script src="https://cdn.jsdelivr.net/npm/quizdown@latest/public/build/quizdown.js">
+    </script>
+    <script>quizdown.init();</script>
+    <title>Trace e Log</title>
 </head>
+
 <body>
     <div class="quizdown">
-        # O que o Jaeger rastreia?
-        - [x] Requisições de serviços
-        - [ ] Registros de banco de dados
-        - [ ] Chamadas de API
-        - [ ] Todos as anteriores
 
-        > Dica: sem dica
+        # Em microsserviços, qual pergunta o *trace* (Jaeger) responde melhor?
+        - [ ] Qual foi a mensagem de erro de negócio registrada pela aplicação?
+        - [x] Qual o caminho da requisição e onde está o gargalo de tempo?
+        - [ ] Qual usuário digitou a senha incorreta no formulário?
+        - [ ] Qual a quantidade de memória livre do Elasticsearch?
 
-        # Qual é uma das principais desvantagens do Jaeger?
-        - [ ] Baixo impacto no desempenho do sistema
-        - [ ] Geração de muitos alertas
-        - [ ] Dificuldade no monitoramento da rede
-        - [x] Dificuldade de integração com outras ferramentas
+        # O que é um *span*?
+        - [ ] Um arquivo de configuração do Docker Compose.
+        - [ ] Um alerta disparado automaticamente pelo Graylog.
+        - [x] Uma etapa dentro de um *trace*, com duração própria.
+        - [ ] Um formato JSON usado apenas pelo Prometheus.
 
-        > Dica: sem dica
+        # Qual é a função principal do `traceId`?
+        - [ ] Criptografar a senha do usuário `admin` do Graylog.
+        - [x] Correlacionar *logs* e *traces* da mesma requisição.
+        - [ ] Definir a porta OTLP do coletor Jaeger.
+        - [ ] Substituir o nome do serviço no `application.properties`.
 
-        # Qual é uma das principais funcionalidades do Jaeger?
-        - [ ] Geração automática de código
-        - [x] Alertas e notificações
-        - [ ] Armazenamento em cache de dados
-        - [ ] Monitoramento de rede
+        # Qual extensão Quarkus envia *traces* via OpenTelemetry?
+        - [ ] `quarkus-logging-gelf`
+        - [ ] `quarkus-smallrye-health`
+        - [x] `quarkus-opentelemetry`
+        - [ ] `quarkus-rest-client`
 
-        > Dica: sem dica
+        # Em qual porta a interface web do Jaeger fica disponível no tutorial?
+        - [ ] `9000`
+        - [ ] `4317`
+        - [x] `16686`
+        - [ ] `12201`
 
-        # Como o Jaeger pode ajudar na análise de desempenho de um sistema distribuído?
-        - [ ] Fornecendo uma visualização gráfica do fluxo de trabalho
-        - [ ] Coletando informações detalhadas sobre solicitações de serviços
-        - [ ]  Identificando possíveis gargalos ou áreas que precisam de otimização
-        - [x] Todas os anteriores
+        # A propriedade `quarkus.otel.exporter.otlp.traces.endpoint=http://localhost:4317` aponta para quê?
+        - [ ] A interface web do Graylog.
+        - [x] O receptor OTLP gRPC do Jaeger.
+        - [ ] O *input* GELF UDP do Graylog.
+        - [ ] O endpoint `/q/metrics` do Quarkus.
 
-        > Dica: sem dica
+        # Por que se usa *sampling* (amostragem) com *traces* em produção?
+        - [ ] Para gerar senhas aleatórias no Graylog.
+        - [ ] Para converter *logs* em métricas Prometheus.
+        - [x] Para reduzir o volume de *traces* coletados e o custo de recursos.
+        - [ ] Para desligar a interface web do Jaeger.
 
-        # Qual é a principal diferença entre o Jaeger e o Graylog?
-        - [ ] O Jaeger é uma ferramenta de monitoramento de rede, enquanto o Graylog é uma ferramenta de rastreamento de solicitações
-        - [ ] O Jaeger é uma ferramenta de rastreamento de solicitações, enquanto o Graylog é uma ferramenta de monitoramento de rede
-        - [x] O Jaeger é uma ferramenta de rastreamento de solicitações, enquanto o Graylog é uma ferramenta de análise de logs
-        - [ ] O Jaeger é uma ferramenta de análise de logs, enquanto o Graylog é uma ferramenta de rastreamento de solicitações
+        # Qual pergunta o Graylog responde melhor?
+        - [ ] Qual *span* consumiu mais milissegundos no checkout?
+        - [x] O que aconteceu em cada ponto, segundo as mensagens de *log*?
+        - [ ] Qual a topologia completa da rede Docker?
+        - [ ] Qual a versão do JDK usada no build nativo?
 
-        > Dica: sem dica
+        # O que é um *input* no Graylog?
+        - [ ] Um filtro que apaga *logs* antigos automaticamente.
+        - [ ] Um *span* filho criado pelo OpenTelemetry.
+        - [x] Uma porta de entrada que define como os *logs* chegam ao Graylog.
+        - [ ] Um contêiner obrigatório separado do Elasticsearch.
 
-        # O que é o Graylog?
-        - [x] Um software de gerenciamento de logs e análise de dados
-        - [ ] Uma biblioteca para monitoramento de logs
-        - [ ] Uma ferramenta de rastreamento de requisições
+        # O que significa GELF?
+        - [ ] Gateway Event Log Filter
+        - [x] Graylog Extended Log Format
+        - [ ] Generic Endpoint Latency Framework
+        - [ ] Global Error Listing File
 
-        > Dica: sem dica
+        # Qual extensão Quarkus envia *logs* no formato GELF?
+        - [x] `quarkus-logging-gelf`
+        - [ ] `quarkus-opentelemetry`
+        - [ ] `quarkus-micrometer`
+        - [ ] `quarkus-smallrye-fault-tolerance`
 
-        # O que é um Input no Graylog?
-        - [ ] Um filtro utilizado para reduzir o volume de dados coletados pelo Graylog
-        - [ ] Uma saída de dados gerada pelo Graylog após a análise dos logs
-        - [x] Uma fonte de dados que o Graylog utiliza para coletar logs
+        # No tutorial, qual porta o Quarkus usa para enviar *logs* GELF UDP ao Graylog?
+        - [ ] `16686`
+        - [ ] `4317`
+        - [ ] `9000`
+        - [x] `12201`
+
+        # Qual sequência descreve o fluxo típico de depuração com as duas ferramentas?
+        - [ ] Jaeger → senha admin → Elasticsearch → causa
+        - [x] *Log* → `traceId` → *trace* no Jaeger → causa
+        - [ ] Prometheus → Gauge → Counter → causa
+        - [ ] Docker → MongoDB → Kafka → causa
+
+        # Por que incluir `traceId=%X{traceId}` no `quarkus.log.console.format`?
+        - [ ] Para aumentar a memória heap da JVM.
+        - [ ] Para criar automaticamente o *input* GELF no Graylog.
+        - [x] Para imprimir o identificador do *trace* junto com cada *log* e facilitar a correlação.
+        - [ ] Para trocar a porta da UI do Jaeger de `16686` para `9000`.
 
     </div>
 </body>
+
 </html>
