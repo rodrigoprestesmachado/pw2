@@ -2,10 +2,15 @@
 layout: default
 title: Primeira Avaliação
 parent: Simulados
+has_children: true
 nav_order: 1
 ---
 
 # Simulado: Primeira Avaliação
+
+O índice completo dos exercícios de revisão está em
+[Exercícios (1 Avaliação)](exercicios-ws-rest-jwt.html).
+{: .fs-3 }
 
 ## Exemplos de Questões Práticas
 
