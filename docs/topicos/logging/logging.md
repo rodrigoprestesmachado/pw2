@@ -140,7 +140,7 @@ services:
       - "16686:16686" # Jaeger UI
       - "14268:14268" # Receive legacy OpenTracing traces, optional
       - "4317:4317"   # OTLP gRPC receiver
-      - "4318:4318"   # OTLP HTTP receiver, optional
+      - "4318:4318"   # OTLP HTTP receiver (padrão do Quarkus 4)
       - "14250:14250" # Receive from external otel-collector, optional
     environment:
       - COLLECTOR_OTLP_ENABLED=true
@@ -185,7 +185,8 @@ Ou no `pom.xml`:
 
 ```properties
 quarkus.otel.service.name=myservice
-quarkus.otel.exporter.otlp.traces.endpoint=http://localhost:4317
+quarkus.otel.exporter.otlp.traces.endpoint=http://localhost:4318
+quarkus.otel.traces.sampler.arg=1.0
 quarkus.log.console.format=%d{HH:mm:ss} %-5p traceId=%X{traceId}, parentId=%X{parentId}, spanId=%X{spanId}, sampled=%X{sampled} [%c{2.}] (%t) %s%e%n
 ```
 
@@ -194,10 +195,16 @@ O que cada linha faz:
 | Propriedade | Função |
 |-------------|--------|
 | `quarkus.otel.service.name` | Nome do serviço exibido no Jaeger (ex.: `myservice`) |
-| `quarkus.otel.exporter.otlp.traces.endpoint` | Endereço do coletor OTLP do Jaeger (`localhost:4317`) |
+| `quarkus.otel.exporter.otlp.traces.endpoint` | Endereço do coletor OTLP HTTP do Jaeger (`localhost:4318`) |
+| `quarkus.otel.traces.sampler.arg` | Fração de *traces* coletados. No Quarkus 4 o padrão é `0.1`; na aula usamos `1.0` |
 | `quarkus.log.console.format` | Inclui `traceId` e `spanId` nos *logs* do console |
 
-A terceira linha é a ponte entre as duas ferramentas: ela permite correlacionar
+No Quarkus 4 o protocolo OTLP padrão é `http/protobuf` na porta 4318. Para
+manter gRPC, use `quarkus.otel.exporter.otlp.traces.protocol=grpc` e a porta
+4317. Métricas e *logs* do OpenTelemetry ficam habilitados por padrão.
+{: .fs-3 }
+
+A linha do formato de *log* é a ponte entre as duas ferramentas: ela permite correlacionar
 um *log* no console (ou no Graylog) com o *trace* correspondente no Jaeger.
 {: .fs-3 }
 
@@ -373,7 +380,8 @@ mesmo tempo. A configuração combinada no `application.properties` fica assim:
 ```properties
 # Jaeger (trace)
 quarkus.otel.service.name=myservice
-quarkus.otel.exporter.otlp.traces.endpoint=http://localhost:4317
+quarkus.otel.exporter.otlp.traces.endpoint=http://localhost:4318
+quarkus.otel.traces.sampler.arg=1.0
 
 # Graylog (log)
 quarkus.log.handler.gelf.enabled=true
@@ -403,7 +411,7 @@ produção para depurar microsserviços.
 | Docker Compose rodando | `docker-compose up -d` | `docker-compose up -d` |
 | Interface acessível | `http://localhost:16686` | `http://localhost:9000` |
 | Extensão Quarkus | `quarkus-opentelemetry` | `quarkus-logging-gelf` |
-| Porta de comunicação | `4317` (OTLP gRPC) | `12201` (GELF UDP) |
+| Porta de comunicação | `4318` (OTLP HTTP) | `12201` (GELF UDP) |
 | Verificação | *Traces* aparecem após requisições HTTP | *Logs* aparecem em Search |
 
 ---
@@ -438,7 +446,8 @@ Confirme a UI em `http://localhost:16686`.
 
 ```properties
 quarkus.otel.service.name=myservice
-quarkus.otel.exporter.otlp.traces.endpoint=http://localhost:4317
+quarkus.otel.exporter.otlp.traces.endpoint=http://localhost:4318
+quarkus.otel.traces.sampler.arg=1.0
 ```
 
 **Passo 3:** inicie a aplicação e faça duas requisições a um endpoint existente
@@ -472,7 +481,8 @@ linha de *log*, para correlacionar com o Jaeger.
 
 ```properties
 quarkus.otel.service.name=myservice
-quarkus.otel.exporter.otlp.traces.endpoint=http://localhost:4317
+quarkus.otel.exporter.otlp.traces.endpoint=http://localhost:4318
+quarkus.otel.traces.sampler.arg=1.0
 quarkus.log.console.format=%d{HH:mm:ss} %-5p traceId=%X{traceId}, parentId=%X{parentId}, spanId=%X{spanId}, sampled=%X{sampled} [%c{2.}] (%t) %s%e%n
 ```
 
@@ -568,7 +578,29 @@ requisição do *log*. Você consegue apontar o serviço e o *span* relacionados
 àquela mensagem.
 {: .fs-3 }
 
-💡 Se os quatro exercícios funcionaram, você já pratica o essencial de
+---
+
+### Exercício 5: conferir a amostragem da aula 🎲
+
+**Objetivo:** garantir que o Jaeger recebe todos os *traces* durante a prática.
+{: .fs-3 }
+
+**Passo 1:** confirme no `application.properties`:
+{: .fs-3 }
+
+```properties
+quarkus.otel.exporter.otlp.traces.endpoint=http://localhost:4318
+quarkus.otel.traces.sampler.arg=1.0
+```
+
+**Passo 2:** faça cinco requisições a `GET /hello` e abra o Jaeger.
+{: .fs-3 }
+
+**Resultado esperado:** os cinco *traces* aparecem no serviço `myservice`.
+Sem `sampler.arg=1.0`, o Quarkus 4 coleta só cerca de 10% das requisições.
+{: .fs-3 }
+
+💡 Se os cinco exercícios funcionaram, você já pratica o essencial de
 observabilidade com *trace* e *log* no Quarkus: coletar, visualizar e
 correlacionar.
 {: .fs-3 }

@@ -132,11 +132,15 @@ Pressione 'F' para tela cheia
 
 ```properties
 quarkus.otel.service.name=myservice
-quarkus.otel.exporter.otlp.traces.endpoint=http://localhost:4317
+quarkus.otel.exporter.otlp.traces.endpoint=http://localhost:4318
+quarkus.otel.traces.sampler.arg=1.0
 ```
 <!-- .element: style="margin-bottom:30px; font-size: 16px; font-family: arial; color:black; background-color: #F2FAF3;" -->
 
-* Porta OTLP: **4317** | UI: **16686**
+* Porta OTLP HTTP: **4318** | UI: **16686**
+<!-- .element: style="margin-bottom:28px; font-size: 25px; color:white" -->
+
+* Quarkus 4: protocolo padrão `http/protobuf`; amostragem padrão `0.1`; na aula use `1.0`
 <!-- .element: style="margin-bottom:28px; font-size: 25px; color:white" -->
 
 
@@ -228,7 +232,7 @@ quarkus.log.console.format=... traceId=%X{traceId}, spanId=%X{spanId} ...
 ## Checklist rápido
 <!-- .element: style="margin-bottom:50px; font-size: 50px; color:white; font-family: Marker Felt;" -->
 
-* **Jaeger:** extensão `opentelemetry`, porta **4317**, UI **:16686**
+* **Jaeger:** extensão `opentelemetry`, porta **4318**, UI **:16686**
 <!-- .element: style="margin-bottom:25px; font-size: 25px; color:white" -->
 
 * **Graylog:** extensão `logging-gelf`, porta **12201**, UI **:9000**
@@ -253,6 +257,9 @@ quarkus.log.console.format=... traceId=%X{traceId}, spanId=%X{spanId} ...
 <!-- .element: style="margin-bottom:18px; font-size: 23px; color:white" -->
 
 * 🔗 **Ex. 4:** fluxo completo *log* → `traceId` → *trace*
+<!-- .element: style="margin-bottom:18px; font-size: 23px; color:white" -->
+
+* 🎲 **Ex. 5:** conferir `sampler.arg=1.0` e a porta **4318**
 <!-- .element: style="margin-bottom:18px; font-size: 23px; color:white" -->
 
 * 🧠 Quiz teórico na página
