@@ -59,6 +59,9 @@ Pressione 'F' para tela cheia
 * 📄 YAML — a mesma configuração em árvore
 <!-- .element: style="margin-bottom:22px; font-size: 23px; color:white" -->
 
+* Quarkus 4.0.2.1 e SmallRye Config 4
+<!-- .element: style="margin-bottom:22px; font-size: 23px; color:white" -->
+
 
 
 <!-- .slide: data-background="#21093D" data-transition="convex" -->

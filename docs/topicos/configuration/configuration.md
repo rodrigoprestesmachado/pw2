@@ -64,7 +64,7 @@ novinho em folha com suporte a endpoints REST:
 {: .fs-3 }
 
 ```sh
-mvn io.quarkus.platform:quarkus-maven-plugin:3.40.1.2:create \
+mvn io.quarkus.platform:quarkus-maven-plugin:4.0.2.1:create \
     -DprojectGroupId=dev.pw2 \
     -DprojectArtifactId=config-quickstart \
     -Dextensions='rest' \
@@ -77,6 +77,8 @@ code .
 
 A extensão `rest` (ou `quarkus-rest`) traz o essencial para expor endpoints
 HTTP e já inclui o suporte nativo a injeção CDI e MicroProfile Config.
+O Quarkus 4 usa SmallRye Config 4. Em expressões, um valor literal com `$`
+precisa de escape. O exemplo `exemplos/books/users` já está no Quarkus 4.0.2.1.
 {: .fs-3 }
 
 ## 1. Onde ficam as configurações por padrão? 📁
