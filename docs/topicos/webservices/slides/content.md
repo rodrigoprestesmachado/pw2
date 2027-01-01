@@ -64,7 +64,7 @@ Pressione 'F' para tela cheia
 * No Jakarta EE, o JAX-RS (hoje *Jakarta RESTful Web Services*) provê a funcionalidade para Web Services baseados em REST
 <!-- .element: style="margin-bottom:50px; font-size: 23px; color:white; font-family: arial;" -->
 
-* O Quarkus implementa essa especificação com a extensão `resteasy-reactive`
+* O Quarkus 4 implementa essa especificação com a extensão `rest`
 <!-- .element: style="margin-bottom:50px; font-size: 23px; color:white; font-family: arial;" -->
 
 * Os RESTful Web Services utilizam normas consolidadas: HTTP, URI e MIME
@@ -104,7 +104,7 @@ Pressione 'F' para tela cheia
 * É possível decorar uma classe Java para definir recursos e ações sobre estes recursos
 <!-- .element: style="margin-bottom:45px; font-size: 23px; color:white; font-family: arial;" -->
 
-* Extensões: `resteasy-reactive` (API REST) e `resteasy-reactive-jackson` (JSON)
+* Extensões: `rest` (API REST) e `rest-jackson` (JSON). Java 21 ou superior
 <!-- .element: style="margin-bottom:45px; font-size: 23px; color:white; font-family: arial;" -->
 
 * Pacote das anotações: `jakarta.ws.rs`

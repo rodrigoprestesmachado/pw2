@@ -370,7 +370,7 @@ public class ProdutoResource {
       <text><![CDATA[<p>Sobre o recebimento e o envio de dados em um recurso Jakarta REST no Quarkus, assinale a alternativa correta.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p><code>@Consumes</code> descreve o que o servidor aceita receber. <code>@Produces</code> descreve o que ele envia de volta. No POST de um produto, o parâmetro <code>Produto produto</code> não leva anotação: o JAX-RS entende que o valor vem do corpo. Com <code>@Consumes(MediaType.APPLICATION_JSON)</code> e a extensão <code>resteasy-reactive-jackson</code>, o JSON é convertido no objeto. A alternativa B troca os papéis das duas anotações. Query string exige <code>@QueryParam</code>. As anotações não são sinônimos e não estão restritas a GET. O mesmo critério vale para um corpo simples, como um <code>double</code> com <code>@Consumes(MediaType.TEXT_PLAIN)</code>: sem anotação no parâmetro, o valor sai do corpo.</p>]]></text>
+      <text><![CDATA[<p><code>@Consumes</code> descreve o que o servidor aceita receber. <code>@Produces</code> descreve o que ele envia de volta. No POST de um produto, o parâmetro <code>Produto produto</code> não leva anotação: o JAX-RS entende que o valor vem do corpo. Com <code>@Consumes(MediaType.APPLICATION_JSON)</code> e a extensão <code>rest-jackson</code>, o JSON é convertido no objeto. A alternativa B troca os papéis das duas anotações. Query string exige <code>@QueryParam</code>. As anotações não são sinônimos e não estão restritas a GET. O mesmo critério vale para um corpo simples, como um <code>double</code> com <code>@Consumes(MediaType.TEXT_PLAIN)</code>: sem anotação no parâmetro, o valor sai do corpo.</p>]]></text>
     </generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
     <penalty>0.0000000</penalty>
@@ -550,7 +550,7 @@ public interface IPayment {
       <text><![CDATA[<p>Assinale a alternativa correta sobre extensões e sobre o registro de recursos e clients no Quarkus, conforme o material da disciplina.</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>No servidor, <code>resteasy-reactive</code> é a implementação do JAX-RS no Quarkus e <code>resteasy-reactive-jackson</code> faz a conversão entre objetos Java e JSON. No cliente, o par correspondente é <code>rest-client</code>, que provê o MicroProfile Rest Client, e <code>rest-client-jackson</code>, que converte JSON. As quatro não se substituem. No Jakarta EE tradicional era comum estender <code>Application</code> com <code>@ApplicationPath</code>. No Quarkus essa classe não é necessária: basta <code>@Path</code> para o framework descobrir e registrar o recurso, em <code>http://localhost:8080</code> mais o valor do <code>@Path</code>. A URL de um Rest Client fica no atributo <code>baseUri</code> de <code>@RegisterRestClient</code>, não em uma subclasse de <code>Application</code>.</p>]]></text>
+      <text><![CDATA[<p>No servidor, <code>rest</code> é a implementação do JAX-RS no Quarkus e <code>rest-jackson</code> faz a conversão entre objetos Java e JSON. No cliente, o par correspondente é <code>rest-client</code>, que provê o MicroProfile Rest Client, e <code>rest-client-jackson</code>, que converte JSON. As quatro não se substituem. No Jakarta EE tradicional era comum estender <code>Application</code> com <code>@ApplicationPath</code>. No Quarkus essa classe não é necessária: basta <code>@Path</code> para o framework descobrir e registrar o recurso, em <code>http://localhost:8080</code> mais o valor do <code>@Path</code>. A URL de um Rest Client fica no atributo <code>baseUri</code> de <code>@RegisterRestClient</code>, não em uma subclasse de <code>Application</code>.</p>]]></text>
     </generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
     <penalty>0.0000000</penalty>
@@ -559,15 +559,15 @@ public interface IPayment {
     <shuffleanswers>false</shuffleanswers>
     <answernumbering>abc</answernumbering>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p><code>resteasy-reactive</code> converte JSON e <code>resteasy-reactive-jackson</code> implementa o JAX-RS. No cliente basta <code>resteasy-reactive</code>. No Quarkus é obrigatório estender <code>Application</code> e anotar essa classe com <code>@ApplicationPath</code>.</p>]]></text>
+      <text><![CDATA[<p><code>rest</code> converte JSON e <code>rest-jackson</code> implementa o JAX-RS. No cliente basta <code>rest</code>. No Quarkus é obrigatório estender <code>Application</code> e anotar essa classe com <code>@ApplicationPath</code>.</p>]]></text>
       <feedback format="html"><text><![CDATA[]]></text></feedback>
     </answer>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p><code>resteasy-reactive</code> implementa o Jakarta REST. <code>resteasy-reactive-jackson</code> converte objetos e JSON no servidor. No cliente, <code>rest-client</code> provê o MicroProfile Rest Client e <code>rest-client-jackson</code> converte JSON. Uma classe com <code>@Path</code> é registrada sem estender <code>Application</code>.</p>]]></text>
+      <text><![CDATA[<p><code>rest</code> implementa o Jakarta REST. <code>rest-jackson</code> converte objetos e JSON no servidor. No cliente, <code>rest-client</code> provê o MicroProfile Rest Client e <code>rest-client-jackson</code> converte JSON. Uma classe com <code>@Path</code> é registrada sem estender <code>Application</code>.</p>]]></text>
       <feedback format="html"><text><![CDATA[]]></text></feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p><code>resteasy-reactive</code>, <code>resteasy-reactive-jackson</code>, <code>rest-client</code> e <code>rest-client-jackson</code> são sinônimas. Qualquer uma, sozinha, expõe recursos e consome serviços remotos, com ou sem JSON.</p>]]></text>
+      <text><![CDATA[<p><code>rest</code>, <code>rest-jackson</code>, <code>rest-client</code> e <code>rest-client-jackson</code> são sinônimas. Qualquer uma, sozinha, expõe recursos e consome serviços remotos, com ou sem JSON.</p>]]></text>
       <feedback format="html"><text><![CDATA[]]></text></feedback>
     </answer>
     <answer fraction="0" format="html">
