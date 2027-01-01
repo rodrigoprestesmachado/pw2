@@ -70,7 +70,7 @@ independente, permitindo dimensionar apenas os componentes que estão
 recebendo um aumento de carga, ao invés de escalar toda a aplicação.
 {: .fs-3 }
 
-* **_Time to marketing:_** facilita o reuso de funcionalidades no desenvolvimento
+* **Time to market:** facilita o reuso de funcionalidades no desenvolvimento
 de novas aplicações, o que pode reduzir o tempo de desenvolvimento.
 {: .fs-3 }
 
@@ -188,11 +188,26 @@ baseados em Java.
 {: .fs-3 }
 
 O MicroProfile é baseado em tecnologias e padrões de código aberto, incluindo
-Java EE, JAX-RS, CDI, JSON-P, JSON-B, JWT, OpenAPI, entre outros. O MicroProfile
+Jakarta EE, JAX-RS, CDI, JSON-P, JSON-B, JWT, OpenAPI, entre outros. O MicroProfile
 também se integra com outras tecnologias de código aberto, como Kubernetes,
 Docker, Prometheus, Jaeger, entre outros. O MicroProfile é projetado para ser
 leve, modular e fácil de usar, e é adequado para construir aplicativos de micro
 serviços que são executados em ambientes de nuvem.
+{: .fs-3 }
+
+Nesta disciplina, os exemplos usam Quarkus 4.0.2.1 e Java 21 ou superior. O par
+`exemplos/library/catalog` e `exemplos/library/loans` mostra dois serviços
+independentes: o catálogo e o empréstimo. Cada um sobe em seu próprio processo
+com `./mvnw quarkus:dev`.
+{: .fs-3 }
+
+## Exercícios práticos
+
+1. Leia o `pom.xml` de `exemplos/library/catalog` e anote a versão do Quarkus e a versão do Java.
+2. Execute `./mvnw quarkus:dev` em `exemplos/library/catalog` e acesse `http://localhost:8080/hello`.
+3. Em outro terminal, execute `exemplos/library/loans` e confirme que o segundo serviço também responde em `/hello`.
+4. Pare apenas o serviço de catálogo e verifique que o serviço de empréstimos continua no ar.
+5. Desenhe, em um diagrama simples, quais serviços um sistema de biblioteca precisaria além de catálogo e empréstimos, e indique uma API HTTP entre dois deles.
 {: .fs-3 }
 
 ## Teste seus conhecimentos 🧠
