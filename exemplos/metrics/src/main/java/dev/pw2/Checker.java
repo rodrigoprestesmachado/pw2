@@ -8,54 +8,59 @@
 */
 package dev.pw2;
 
-import javax.inject.Inject;
-import javax.ws.rs.GET;
-import javax.ws.rs.Path;
-import javax.ws.rs.PathParam;
-import javax.ws.rs.Produces;
-import javax.ws.rs.core.MediaType;
-
-import org.eclipse.microprofile.metrics.Histogram;
-import org.eclipse.microprofile.metrics.MetricUnits;
-import org.eclipse.microprofile.metrics.annotation.Counted;
-import org.eclipse.microprofile.metrics.annotation.Gauge;
-import org.eclipse.microprofile.metrics.annotation.Metric;
-import org.eclipse.microprofile.metrics.annotation.Timed;
+import io.micrometer.core.instrument.DistributionSummary;
+import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.Timer;
+import jakarta.inject.Inject;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
 
 @Path("/")
 public class Checker {
 
-    // Injeta um objeto da classe Histogram
-    @Inject
-    @Metric(name = "histogram", absolute = true)
-    Histogram histogram;
+    private final MeterRegistry registry;
+    private final DistributionSummary histogram;
+    private final Timer timer;
 
     // Armazena o maior número par encontrado
     private long highestEven = 1;
 
+    @Inject
+    public Checker(MeterRegistry registry) {
+        this.registry = registry;
+        this.histogram = DistributionSummary.builder("histogram")
+                .description("Distribuicao dos numeros consultados")
+                .register(registry);
+        this.timer = Timer.builder("timer")
+                .description("Tempo de execucao do metodo check")
+                .register(registry);
+        registry.gauge("highestEven", this, Checker::highestEven);
+    }
+
     @GET
     @Path("/{number}")
     @Produces(MediaType.TEXT_PLAIN)
-    @Counted(name = "counter", description = "The number of execution of the check method")
-    @Timed(name = "timer", description = "A measure of how long it takes to  execute the check method", unit = MetricUnits.MICROSECONDS)
     public String check(@PathParam("number") long number) {
-        // Histogram
-        this.histogram.update(number);
-        if (number < 1) {
-            return "The number must be > 1";
-        }
-        if (number % 2 == 1) {
-            return number + ": Odd";
-        }
-        if (number > highestEven) {
-            this.highestEven = number;
-        }
-        return number + ": Even";
+        return timer.record(() -> {
+            registry.counter("counter").increment();
+            this.histogram.record(number);
+            if (number < 1) {
+                return "The number must be > 1";
+            }
+            if (number % 2 == 1) {
+                return number + ": Odd";
+            }
+            if (number > highestEven) {
+                this.highestEven = number;
+            }
+            return number + ": Even";
+        });
     }
 
-    // Retorna o maior número par encontrado como uma métrica
-    @Gauge(name = "highestEven", unit = MetricUnits.NONE, description = "Highest even so far")
-    public Long highestEven() {
+    public long highestEven() {
         return this.highestEven;
     }
 }

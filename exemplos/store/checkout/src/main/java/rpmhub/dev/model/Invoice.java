@@ -8,14 +8,9 @@
 */
 package rpmhub.dev.model;
 
-import lombok.Getter;
-import lombok.Setter;
-
 /**
  * Represents an invoice for a purchase made in a store.
  */
-@Getter
-@Setter
 public class Invoice {
 
     /**
@@ -32,5 +27,29 @@ public class Invoice {
      * Whether the payment has been made or not.
      */
     private boolean payment;
+
+    public String getCardNumber() {
+        return cardNumber;
+    }
+
+    public void setCardNumber(String cardNumber) {
+        this.cardNumber = cardNumber;
+    }
+
+    public String getValue() {
+        return value;
+    }
+
+    public void setValue(String value) {
+        this.value = value;
+    }
+
+    public boolean isPayment() {
+        return payment;
+    }
+
+    public void setPayment(boolean payment) {
+        this.payment = payment;
+    }
 
 }
