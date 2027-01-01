@@ -32,7 +32,10 @@ Pressione 'F' para tela cheia
 ## Micrometer 📏
 <!-- .element: style="margin-bottom:50px; font-size: 50px; color:white; font-family: Marker Felt;" -->
 
-* Biblioteca de métricas adotada pelo Quarkus
+* Biblioteca de métricas adotada pelo Quarkus 4.0.2.1
+<!-- .element: style="margin-bottom:40px; font-size: 26px; color:white" -->
+
+* A extensão `quarkus-smallrye-metrics` foi removida
 <!-- .element: style="margin-bottom:40px; font-size: 26px; color:white" -->
 
 * Fachada: a aplicação mede uma vez e o Micrometer exporta para Prometheus, Datadog, InfluxDB e outros
@@ -69,6 +72,7 @@ Pressione 'F' para tela cheia
 <!-- .element: style="margin-bottom:40px; font-size: 50px; color:white; font-family: Marker Felt;" -->
 
 ```bash
+mvn io.quarkus.platform:quarkus-maven-plugin:4.0.2.1:create
 ./mvnw quarkus:add-extension -Dextensions='micrometer-registry-prometheus'
 ```
 <!-- .element: style="margin-bottom:30px; font-size: 20px; font-family: arial; color:black; background-color: #F2FAF3;" -->
@@ -80,6 +84,12 @@ Pressione 'F' para tela cheia
 http://localhost:8080/q/metrics
 ```
 <!-- .element: style="margin-bottom:20px; font-size: 22px; font-family: arial; color:black; background-color: #F2FAF3;" -->
+
+* Exemplo: `exemplos/metrics`
+<!-- .element: style="margin-bottom:20px; font-size: 26px; color:white" -->
+
+* Prometheus 1.x: `Counter` do Micrometer sai como `1.0`; alguns contadores HTTP saem como inteiros
+<!-- .element: style="margin-bottom:20px; font-size: 22px; color:white" -->
 
 
 

@@ -33,8 +33,9 @@ está rodando na nuvem atendendo milhares de clientes simultâneos, não é poss
 * O banco de dados está sobrecarregado?
 {: .fs-3 }
 
-Para resolver isso de forma padronizada, o Quarkus adota o
-[Micrometer](https://micrometer.io) como sua biblioteca oficial de métricas. O
+Para resolver isso de forma padronizada, o Quarkus 4.0.2.1 adota o
+[Micrometer](https://micrometer.io) como sua biblioteca oficial de métricas. A
+extensão `quarkus-smallrye-metrics` foi removida. O
 Micrometer funciona como uma camada de abstração (uma fachada) para medição: você
 escreve suas métricas uma única vez usando uma API limpa e amigável e ele as
 exporta no formato ideal para sistemas de monitoramento como o
@@ -63,7 +64,7 @@ Para criar um novo projeto com suporte a métricas formatadas para o Prometheus:
 {: .fs-3 }
 
 ```sh
-mvn io.quarkus.platform:quarkus-maven-plugin:3.40.1.2:create \
+mvn io.quarkus.platform:quarkus-maven-plugin:4.0.2.1:create \
     -DprojectGroupId=dev.pw2 \
     -DprojectArtifactId=metrics-quickstart \
     -Dextensions='rest,micrometer-registry-prometheus' \
@@ -91,7 +92,20 @@ http://localhost:8080/q/metrics
 ```
 
 Esse endpoint fornece os dados no formato aberto **OpenMetrics/Prometheus**, pronto
-para ser lido por qualquer ferramenta de coleta.
+para ser lido por qualquer ferramenta de coleta. No Quarkus 4 o cliente Prometheus
+é da série 1.x: um `Counter` do Micrometer continua aparecendo com casa decimal
+(`counter_total 1.0`), enquanto alguns contadores automáticos, como
+`http_server_requests_seconds_count` e `histogram_count`, saem como inteiros.
+{: .fs-3 }
+
+O exemplo executável desta página está em `exemplos/metrics`, já no Quarkus 4.0.2.1
+com Micrometer:
+{: .fs-3 }
+
+```sh
+git clone -b dev https://github.com/rodrigoprestesmachado/pw2
+code pw2/exemplos/metrics
+```
 {: .fs-3 }
 
 ## 1. Obtendo o `MeterRegistry` 💉
