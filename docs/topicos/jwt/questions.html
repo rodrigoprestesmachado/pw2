@@ -80,6 +80,30 @@
         - [ ] A anotação `@PermitAll`.
         - [ ] A configuração `quarkus.tls.trust-all`.
 
+        # Qual extensão propaga o token no Quarkus 4?
+        - [ ] `quarkus-oidc-token-propagation`
+        - [x] `quarkus-rest-client-oidc-token-propagation`
+        - [ ] `quarkus-smallrye-jwt` apenas
+        - [ ] `quarkus-rest`
+
+        # Em qual escopo deve ficar um bean que injeta `@Claim String`?
+        - [ ] `@ApplicationScoped`
+        - [ ] `@Singleton`
+        - [x] `@RequestScoped`
+        - [ ] `@Dependent` apenas em testes
+
+        # Qual versão do Quarkus os exemplos de JWT desta disciplina usam?
+        - [ ] 2.16.5
+        - [ ] 3.8.3
+        - [x] 4.0.2.1
+        - [ ] 1.13.0
+
+        # Qual propriedade continua válida para aceitar certificados de desenvolvimento entre serviços?
+        - [ ] `quarkus.http.ssl.trust-all`
+        - [x] `quarkus.tls.trust-all`
+        - [ ] `mp.jwt.decrypt.key.location`
+        - [ ] `quarkus.oidc.auth-server-url`
+
     </div>
 </body>
 

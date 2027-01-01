@@ -87,6 +87,21 @@ nome do usuário e papéis.
 
 
 <!-- .slide: data-background="#21093D" data-transition="convex" -->
+## Quarkus 4
+<!-- .element: style="margin-bottom:50px; font-size: 50px; color:white; font-family: Marker Felt;" -->
+
+* Exemplos em Quarkus 4.0.2.1 e Java 21 ou superior
+<!-- .element: style="margin-bottom:40px; font-size: 25px; color:white" -->
+
+* Propagação: `quarkus-rest-client-oidc-token-propagation`
+<!-- .element: style="margin-bottom:40px; font-size: 25px; color:white" -->
+
+* `@Claim String` fica em um bean `@RequestScoped`
+<!-- .element: style="margin-bottom:40px; font-size: 25px; color:white" -->
+
+
+
+<!-- .slide: data-background="#21093D" data-transition="convex" -->
 # Referências 📚
 <!-- .element: style="margin-bottom:50px; font-size: 50px; color:white; font-family: Marker Felt;" -->
 
