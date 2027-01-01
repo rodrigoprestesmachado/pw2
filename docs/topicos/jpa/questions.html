@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/quizdown@latest/public/build/quizdown.js">
+    </script>
+    <script>quizdown.init();</script>
+    <title>Hibernate e Panache</title>
+</head>
+
+<body>
+    <div class="quizdown">
+
+        # Qual pacote substitui `javax.persistence` no Quarkus 4?
+        - [ ] `javax.persistence`
+        - [x] `jakarta.persistence`
+        - [ ] `javax.ws.rs`
+        - [ ] `io.quarkus.hibernate`
+
+        # Qual propriedade define a geração do schema no Quarkus 4?
+        - [ ] `quarkus.hibernate-orm.database.generation`
+        - [x] `quarkus.hibernate-orm.schema-management.strategy`
+        - [ ] `quarkus.datasource.jdbc.url`
+        - [ ] `quarkus.jackson.fail-on-null-for-primitives`
+
+        # Qual classe do Panache gera o identificador automaticamente?
+        - [ ] `PanacheEntityBase`
+        - [x] `PanacheEntity`
+        - [ ] `EntityManager`
+        - [ ] `CriteriaBuilder`
+
+        # Qual anotação marca uma classe como entidade JPA?
+        - [ ] `@Path`
+        - [x] `@Entity`
+        - [ ] `@Transactional`
+        - [ ] `@Produces`
+
+        # Qual método do Panache grava um objeto novo?
+        - [ ] `listAll()`
+        - [x] `persist()`
+        - [ ] `findById()`
+        - [ ] `count()`
+
+        # Qual método do Panache lista todas as entidades?
+        - [ ] `persist()`
+        - [x] `listAll()`
+        - [ ] `deleteAll()`
+        - [ ] `flush()`
+
+        # Qual anotação delimita a transação no `UserWS`?
+        - [ ] `@Entity`
+        - [x] `@Transactional`
+        - [ ] `@JoinColumn`
+        - [ ] `@JsonBackReference`
+
+        # Qual versão mínima do MySQL o Quarkus 4 usa por padrão?
+        - [ ] 5.7
+        - [ ] 8.0
+        - [x] 8.4
+        - [ ] 9.0
+
+        # Onde ficam os dados iniciais no Quarkus 4, no lugar de `import.sql`?
+        - [ ] `application.properties`
+        - [x] `schema.sql` e `data.sql`
+        - [ ] `pom.xml`
+        - [ ] `docker-compose.yml`
+
+        # Qual anotação evita referência recursiva no lado inverso do JSON?
+        - [ ] `@JsonManagedReference`
+        - [x] `@JsonBackReference`
+        - [ ] `@OneToMany`
+        - [ ] `@PathParam`
+
+        # Qual é a versão mínima do Java para o exemplo de Hibernate?
+        - [ ] Java 11
+        - [ ] Java 17
+        - [x] Java 21
+        - [ ] Java 8
+
+        # Qual extensão adiciona Hibernate ORM com Panache?
+        - [ ] `quarkus-jdbc-mysql`
+        - [x] `quarkus-hibernate-orm-panache`
+        - [ ] `quarkus-rest`
+        - [ ] `quarkus-smallrye-health`
+
+        # Qual relacionamento usa uma tabela intermediária?
+        - [ ] `@OneToMany`
+        - [x] `@ManyToMany`
+        - [ ] `@Id`
+        - [ ] `@GeneratedValue`
+
+        # O Panache clássico foi removido no Quarkus 4?
+        - [x] Não. Ele continua disponível; o Quarkus Data é uma opção nova.
+        - [ ] Sim. Só o Quarkus Data permanece.
+        - [ ] Sim. Só a API Criteria permanece.
+        - [ ] Sim. Só o JDBC puro permanece.
+
+        # Qual endpoint do exemplo salva um usuário chamado Fulano?
+        - [ ] `/user/list`
+        - [x] `/user/save/Fulano`
+        - [ ] `/channel/save/abc`
+        - [ ] `/q/health`
+
+    </div>
+</body>
+
+</html>
