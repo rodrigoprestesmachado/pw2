@@ -8,8 +8,8 @@ nav_order: 1
 # Enunciado do Trabalho Final
 
 Para a realização do trabalho final, você deve projetar e implementar um
-**backend** de software, escrito em **Java** com **Quarkus**, dividido em
-**dois ou mais micro serviços** que se comuniquem entre si.
+**backend** de software, escrito em **Java 21 ou superior** com **Quarkus 4.0.x**,
+dividido em **dois ou mais micro serviços** que se comuniquem entre si.
 {: .fs-3 }
 
 Existem vários exemplos de sistemas que podem servir de inspiração para o
@@ -56,10 +56,11 @@ em **PDF** descrevendo a proposta do projeto, contendo pelo menos:
 
 ## Requisitos gerais
 
-* O backend deve ser implementado em **Java**, utilizando o framework
-  **Quarkus**, e dividido em **no mínimo dois micro serviços**
+* O backend deve ser implementado em **Java 21 ou superior**, utilizando o
+  framework **Quarkus 4.0.x**, e dividido em **no mínimo dois micro serviços**
   independentes, cada um com sua própria responsabilidade e persistência
-  de dados.
+  de dados. As extensões REST são `rest`, `rest-jackson`, `rest-client` e
+  `rest-client-jackson`.
 * Os micro serviços devem se comunicar entre si por meio de chamadas REST
   (usando REST Client).
 * É permitido o uso de bibliotecas ou exemplos de terceiros, desde que a
@@ -85,6 +86,7 @@ na [Rubrica de Avaliação](rubrica.md).
 ## Referências
 
 * [Quarkus - Supersonic Subatomic Java](https://quarkus.io)
+* Exemplos da disciplina no Quarkus 4.0.2.1: `exemplos/` deste repositório, na branch `dev`.
 {: .fs-3 }
 
 <center>

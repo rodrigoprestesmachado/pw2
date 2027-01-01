@@ -6,11 +6,16 @@ nav_order: 8
 
 # Hibernate e Panache 💾
 
+<center>
+    <iframe src="https://pw2.rpmhub.dev/topicos/jpa/slides/index.html#/" title="Hibernate e Panache" width="90%" height="500" style="border:none;"></iframe>
+</center>
+
 Esse documento tem o objetivo de demonstrar como utilizar o [Hibernate](https://hibernate.org)
 dentro de um contexto de um RESTFul Web Service no
-[Quarkus](https://quarkus.io). Assim, esse documento apresenta dicas úteis para
+[Quarkus](https://quarkus.io) 4.0.2.1, com Java 21 ou superior. Assim, esse documento apresenta dicas úteis para
 a implementação de mapeamento objeto relacional, conversão de objetos Java para
-JSON e consultas por meio da API Critéria.
+JSON e consultas por meio da API Critéria. O Panache clássico continua disponível;
+o Quarkus Data é uma opção nova e não substitui os exemplos desta página.
 {: .fs-3 }
 
 A JPA (Java Persistence API) é uma especificação que o [Hibernate](https://hibernate.org),
@@ -56,6 +61,15 @@ repositório para a sua máquina, o endereço do repositório é o seguinte:
 [https://github.com/rpmhubdev/pw2-hibernate](https://github.com/rpmhubdev/pw2-hibernate)
 {: .fs-3 }
 
+O exemplo mantido neste repositório, já no Quarkus 4.0.2.1, está em:
+{: .fs-3 }
+
+```sh
+git clone -b dev https://github.com/rodrigoprestesmachado/pw2
+code pw2/exemplos/hibernate
+```
+{: .fs-3 }
+
 ## Projeto Quarkus
 
 Para que você possa implementar o mapeamento objeto relacional, você deve
@@ -94,7 +108,7 @@ mostra o exemplo da classe `User` abaixo:
 ```java
 package dev.pw2.model;
 
-import javax.persistence.Entity;
+import jakarta.persistence.Entity;
 
 import io.quarkus.hibernate.orm.panache.PanacheEntity;
 
@@ -160,7 +174,7 @@ A anotação `@OneToMany`possui os seguintes atributos:
   persistência para o destino da associação. Assim, as opções de cascateamento
   são: ALL, MERGE, PERSIST, REFRESH, REMOVE.
 * fetch - por padrão, o EclipseLink usa ou tipo de busca
-  javax.persitence.FetchType.LAZY: esta é uma dica para o provedor de
+  jakarta.persistence.FetchType.LAZY: esta é uma dica para o provedor de
   persistência de que os dados devem ser buscados lentamente quando são
   acessados pela primeira vez (se possível). Defina, o fetch para
   FetchType.EAGER se o requisito necessitar que os dados sejam buscados
@@ -188,11 +202,11 @@ package dev.pw2.model;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.persistence.CascadeType;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.JoinColumn;
-import javax.persistence.OneToMany;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 
@@ -247,7 +261,7 @@ A anotação `@ManyToOne` possui os seguintes atributos:
   para o destino da associação. Se você quiser algumas ou todas as operações de
   persistência em cascata para o destino da associação, defina o valor deste
   atributo: ALL, MERGE, PERSIST, REFRESH, REMOVE.
-* fetch - por padrão, o EclipseLink usa ou tipo de busca javax.persitence.FetchType.LAZY.
+* fetch - por padrão, o EclipseLink usa ou tipo de busca jakarta.persistence.FetchType.LAZY.
   Defina, o fetch para FetchType.EAGER se o requisito necessitar que os dados
   sejam buscados imediatamente.
 * mappedBy - Por padrão, se o relacionamento for unidirecional, o EclipseLink
@@ -271,12 +285,12 @@ package dev.pw2.model;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.persistence.CascadeType;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToMany;
-import javax.persistence.OneToMany;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
 
 import io.quarkus.hibernate.orm.panache.PanacheEntity;
 
@@ -309,9 +323,9 @@ package dev.pw2.model;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.ManyToMany;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.ManyToMany;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
@@ -345,12 +359,12 @@ package dev.pw2;
 
 import java.util.List;
 
-import javax.transaction.Transactional;
-import javax.ws.rs.GET;
-import javax.ws.rs.Path;
-import javax.ws.rs.PathParam;
-import javax.ws.rs.Produces;
-import javax.ws.rs.core.MediaType;
+import jakarta.transaction.Transactional;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
 
 import dev.pw2.model.User;
 
@@ -429,17 +443,22 @@ exemplo:
 {: .fs-3 }
 
 ```properties
-  #MyQL
+  #MySQL 8.4 ou superior
   quarkus.datasource.db-kind=mysql
-  quarkus.datasource.username=pw2
-  quarkus.datasource.password=pw2
-  quarkus.hibernate-orm.database.generation=create
+  quarkus.datasource.username=hibernate
+  quarkus.datasource.password=hibernate
+  quarkus.hibernate-orm.schema-management.strategy=drop-and-create
   %dev.quarkus.datasource.devservices.port=3306
   #quarkus.datasource.jdbc.url=jdbc:mysql://localhost:3306/hibernate
 
   #Swagger
   %dev.quarkus.swagger-ui.always-include=true
 ```
+
+A propriedade antiga `quarkus.hibernate-orm.database.generation` foi removida.
+No Quarkus 4 use `quarkus.hibernate-orm.schema-management.strategy`. Dados
+iniciais vão em `schema.sql` e `data.sql`, no lugar de `import.sql`.
+{: .fs-3 }
 
 Se você necessitar de um banco de dados MySQL, você poderá utilizar o Docker
 compose abaixo. Crie um arquivo na raiz do seu projeto chamado `docker-compose.yml`
@@ -455,7 +474,7 @@ volumes:
   database:
 services:
   db:
-    image: mysql:latest
+    image: mysql:8.4
     container_name: hibernate
     ports:
       - 3306:3306
@@ -488,7 +507,7 @@ relacionamentos bidirecionais, existe um problema comum de geração de referên
  recursiva.
  {: .fs-3 }
 
-     javax.json.bind.JsonbException: Recursive reference has been found in class
+     jakarta.json.bind.JsonbException: Recursive reference has been found in class
 
 Nesses casos, a forma menos difícil de resolver essa questão é utilizam a
 biblioteca [Jackon](https://github.com/FasterXML/jackson) e as anotações [`@JsonBackReference` e `@JsonManagedReference`](https://www.baeldung.com/jackson-bidirectional-relationships-and-infinite-recursion#managed-back-reference),
@@ -603,6 +622,78 @@ cq.select(cb.count(e));
 Query query = em.createQuery(cq);
 List<User> users = (List<User>) query.getResultList();
 ```
+
+## Colocando tudo em prática 🎯
+
+Estes exercícios usam `exemplos/hibernate` no Quarkus 4.0.2.1. Faça um de cada vez.
+{: .fs-3 }
+
+### Exercício 1: subir o exemplo 🟢
+
+**Objetivo:** executar o projeto e confirmar que o Quarkus sobe.
+{: .fs-3 }
+
+```sh
+cd exemplos/hibernate
+./mvnw quarkus:dev
+```
+
+**Resultado esperado:** a aplicação escuta em `http://localhost:8080`.
+{: .fs-3 }
+
+### Exercício 2: salvar um usuário 🟢
+
+**Objetivo:** persistir um `User` com Panache.
+{: .fs-3 }
+
+```sh
+curl -s http://localhost:8080/user/save/Fulano
+```
+
+**Resultado esperado:** JSON com `name` igual a `Fulano` e um `id`.
+{: .fs-3 }
+
+### Exercício 3: listar usuários 🟢
+
+**Objetivo:** recuperar todos os usuários.
+{: .fs-3 }
+
+```sh
+curl -s http://localhost:8080/user/list
+```
+
+**Resultado esperado:** uma lista JSON que contém o usuário salvo.
+{: .fs-3 }
+
+### Exercício 4: salvar uma mensagem 🟢
+
+**Objetivo:** gravar uma `Message` ligada ao usuário `1`.
+{: .fs-3 }
+
+```sh
+curl -s http://localhost:8080/message/save/ola/1
+```
+
+**Resultado esperado:** HTTP 200. Uma mensagem para o usuário `0` responde HTTP 400.
+{: .fs-3 }
+
+### Exercício 5: conferir a configuração do Quarkus 4 🟢
+
+**Objetivo:** localizar no `application.properties` a estratégia de schema e a imagem do MySQL.
+{: .fs-3 }
+
+**Resultado esperado:** o arquivo usa `quarkus.hibernate-orm.schema-management.strategy` e o `docker-compose.yml` usa `mysql:8.4`.
+{: .fs-3 }
+
+## Teste seus conhecimentos 🧠
+
+<center>
+    <iframe src="https://pw2.rpmhub.dev/topicos/jpa/questions.html"
+        title="Hibernate e Panache"
+        width="90%" height="500"
+        style="border:none;">
+    </iframe>
+</center>
 
 ## Referências 📚
 

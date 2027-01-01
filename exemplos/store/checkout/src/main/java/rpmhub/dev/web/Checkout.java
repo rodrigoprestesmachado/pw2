@@ -8,14 +8,20 @@
 */
 package rpmhub.dev.web;
 
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.logging.Logger;
 
+import org.eclipse.microprofile.jwt.Claims;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
 
+import io.smallrye.jwt.build.Jwt;
+import jakarta.annotation.security.PermitAll;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.FormParam;
+import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
@@ -43,6 +49,23 @@ public class Checkout {
     @Inject
     @RestClient
     IPayment paymentService;
+
+    /**
+     * Gera um JWT de exemplo para os testes do checkout.
+     *
+     * @return o token JWT
+     */
+    @GET
+    @Path("/jwt")
+    @PermitAll
+    @Produces(MediaType.TEXT_PLAIN)
+    public String jwt() {
+        return Jwt.issuer("http://localhost:8080")
+                .upn("aluno@pw2.dev")
+                .groups(new HashSet<>(Arrays.asList("User", "Admin")))
+                .claim(Claims.full_name, "Aluno PW2")
+                .sign();
+    }
 
     /**
      * Confirms the payment for the given card number and value.

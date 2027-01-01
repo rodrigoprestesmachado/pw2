@@ -239,7 +239,7 @@ ICep cepService;</code></pre>]]></text>
       <text><![CDATA[<p>Um método de recurso deve aceitar o JSON de um <code>Produto</code> no corpo e responder o identificador em texto puro. Qual alternativa está de acordo com o material?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p><code>@Consumes</code> descreve o MIME aceito na entrada. <code>@Produces</code> descreve o MIME da resposta. No material, um parâmetro sem anotação de path, query ou formulário é preenchido com o corpo. JSON nesse parâmetro depende de <code>@Consumes(MediaType.APPLICATION_JSON)</code> e de <code>resteasy-reactive-jackson</code>. A alternativa B troca os MIME e manda ler o objeto pela query string. A alternativa C troca os papéis de <code>@Consumes</code> e <code>@Produces</code> e condiciona o corpo a <code>@PathParam</code>. As duas anotações não estão restritas a GET.</p>]]></text>
+      <text><![CDATA[<p><code>@Consumes</code> descreve o MIME aceito na entrada. <code>@Produces</code> descreve o MIME da resposta. No material, um parâmetro sem anotação de path, query ou formulário é preenchido com o corpo. JSON nesse parâmetro depende de <code>@Consumes(MediaType.APPLICATION_JSON)</code> e de <code>rest-jackson</code>. A alternativa B troca os MIME e manda ler o objeto pela query string. A alternativa C troca os papéis de <code>@Consumes</code> e <code>@Produces</code> e condiciona o corpo a <code>@PathParam</code>. As duas anotações não estão restritas a GET.</p>]]></text>
     </generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
     <penalty>0.0000000</penalty>
@@ -248,7 +248,7 @@ ICep cepService;</code></pre>]]></text>
     <shuffleanswers>false</shuffleanswers>
     <answernumbering>abc</answernumbering>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p><code>@Consumes(MediaType.APPLICATION_JSON)</code> declara o que o método aceita receber. <code>@Produces(MediaType.TEXT_PLAIN)</code> declara o que ele envia. O parâmetro <code>Produto produto</code>, sem <code>@PathParam</code>, <code>@QueryParam</code> ou <code>@FormParam</code>, recebe o corpo. Com <code>resteasy-reactive-jackson</code>, esse JSON vira o objeto.</p>]]></text>
+      <text><![CDATA[<p><code>@Consumes(MediaType.APPLICATION_JSON)</code> declara o que o método aceita receber. <code>@Produces(MediaType.TEXT_PLAIN)</code> declara o que ele envia. O parâmetro <code>Produto produto</code>, sem <code>@PathParam</code>, <code>@QueryParam</code> ou <code>@FormParam</code>, recebe o corpo. Com <code>rest-jackson</code>, esse JSON vira o objeto.</p>]]></text>
       <feedback format="html"><text><![CDATA[]]></text></feedback>
     </answer>
     <answer fraction="0" format="html">

@@ -10,12 +10,12 @@ import static org.hamcrest.CoreMatchers.is;
 public class ServiceTest {
 
     @Test
-    public void testHelloEndpoint() {
+    public void testSumEndpoint() {
         given()
-          .when().get("/service")
+          .when().get("/service/sum/2/2")
           .then()
              .statusCode(200)
-             .body(is("Hello RESTEasy"));
+             .body(is("4"));
     }
 
 }

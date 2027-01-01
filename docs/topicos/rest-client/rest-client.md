@@ -44,20 +44,21 @@ comando:
 {: .fs-3 }
 
 ```sh
-mvn io.quarkus.platform:quarkus-maven-plugin:2.5.1.Final:create \
+mvn io.quarkus.platform:quarkus-maven-plugin:4.0.2.1:create \
     -DprojectGroupId=org.acme \
     -DprojectArtifactId=service \
     -DclassName="dev.rpmhub.Client" \
     -Dpath="/client" \
-    -Dextensions="resteasy,resteasy-jackson,rest-client,rest-client-jackson"
+    -Dextensions="rest,rest-jackson,rest-client,rest-client-jackson"
 cd client
 ```
 {: .fs-3 }
 
-Note que as extensões `rest-client` e `rest-client-jackson` (JSON *binding*)
-foram adicionadas ao projeto: a primeira provê o suporte ao MicroProfile Rest
-Client, e a segunda faz a conversão automática entre JSON e objetos Java,
-assim como vimos com `resteasy-reactive-jackson` na criação de recursos REST.
+Nesta disciplina o servidor usa `rest` e `rest-jackson`, e o cliente usa
+`rest-client` e `rest-client-jackson`. O RESTEasy Classic ainda existe no
+Quarkus 4, mas os exemplos e os comandos desta página adotam o Quarkus REST.
+Os métodos da interface do Rest Client devem devolver o tipo do recurso, e
+não `Response` nem `RestResponse`.
 {: .fs-3 }
 
 ## Implementação 🛠️
@@ -182,6 +183,15 @@ code pw2/exemplos/store/checkout
 # Serviço de pagamento
 code pw2/exemplos/store/payment
 ```
+{: .fs-3 }
+
+## Exercícios práticos
+
+1. Crie o projeto cliente com o comando do Passo 1 e confira no `pom.xml` as extensões `rest-client` e `rest-client-jackson`.
+2. Suba `exemplos/rest-client/service` e chame `GET /service/sum/2/2`.
+3. Suba `exemplos/rest-client/client` e chame `GET /client`, observando a chamada ao serviço remoto.
+4. No exemplo `exemplos/store`, suba `payment` e `checkout` e confirme um pagamento pelo Rest Client do checkout.
+5. Resolva o exercício de fixação abaixo, ligando o serviço de empréstimos ao catálogo com MicroProfile Rest Client.
 {: .fs-3 }
 
 ## Exercício de Fixação 📝

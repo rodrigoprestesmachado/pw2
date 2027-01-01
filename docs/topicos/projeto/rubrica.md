@@ -9,7 +9,8 @@ nav_order: 2
 
 Esta rubrica descreve os critérios utilizados para avaliar o trabalho
 final, totalizando **10 pontos**. A nota final é a soma da pontuação
-obtida em cada critério.
+obtida em cada critério. O projeto deve usar Quarkus 4.0.x e Java 21 ou
+superior, conforme o enunciado.
 {: .fs-3 }
 
 | Critério | Peso | Insuficiente (0) | Regular | Bom | Excelente (nota máxima) |

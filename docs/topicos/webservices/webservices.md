@@ -68,7 +68,7 @@ Services em Java.
 No Jakarta EE, o [JAX-RS](https://jakarta.ee/specifications/restful-ws/) (hoje
 chamado de Jakarta RESTful Web Services) provê a funcionalidade necessária
 para a construção de Web Services baseados em REST. O Quarkus implementa essa
-especificação por meio da extensão `resteasy-reactive`, que utiliza anotações
+especificação por meio da extensão `rest`, que utiliza anotações
 Java para transformar uma classe comum em um recurso REST, sem a necessidade
 de arquivos de configuração XML.
 {: .fs-3 }
@@ -83,19 +83,19 @@ mencionado nos exercícios desta página.
 ### Passo 1: Criando o projeto
 
 ```sh
-mvn io.quarkus.platform:quarkus-maven-plugin:3.8.2.Final:create \
+mvn io.quarkus.platform:quarkus-maven-plugin:4.0.2.1:create \
     -DprojectGroupId=dev.rpmhub \
     -DprojectArtifactId=produtos \
     -DclassName="dev.rpmhub.ProdutoResource" \
     -Dpath="/produtos" \
-    -Dextensions="resteasy-reactive,resteasy-reactive-jackson"
+    -Dextensions="rest,rest-jackson"
 cd produtos
 ```
 {: .fs-3 }
 
-Note que a extensão `resteasy-reactive` implementa o JAX-RS no Quarkus,
-enquanto `resteasy-reactive-jackson` adiciona suporte à conversão automática
-entre objetos Java e JSON.
+Note que a extensão `rest` implementa o Jakarta REST no Quarkus 4,
+enquanto `rest-jackson` adiciona suporte à conversão automática
+entre objetos Java e JSON. O projeto exige Java 21 ou superior.
 {: .fs-3 }
 
 ### Passo 2: Um recurso REST básico
@@ -157,7 +157,7 @@ informado na URI é injetado no parâmetro do método por meio de
 `@PathParam("id")`. Para representar o produto, podemos usar um `record`
 Java: ele já gera automaticamente construtor e métodos de acesso aos campos.
 A conversão desse objeto para JSON na resposta é feita pela extensão
-`resteasy-reactive-jackson`, adicionada no Passo 1:
+`rest-jackson`, adicionada no Passo 1:
 {: .fs-3 }
 
 ```java
@@ -227,7 +227,7 @@ nenhuma estrutura JSON.
 Quando o corpo da requisição representa um objeto com vários campos, o mais
 comum é enviá-lo em JSON. No JAX-RS, basta declarar um parâmetro com o tipo
 do objeto esperado: a conversão de JSON para objeto Java (e vice-versa) é
-feita automaticamente pela extensão `resteasy-reactive-jackson`, adicionada
+feita automaticamente pela extensão `rest-jackson`, adicionada
 no Passo 1:
 {: .fs-3 }
 
@@ -294,7 +294,16 @@ public Response remover(@PathParam("id") Long id) {
 | `@Produces` | Método | Define o tipo MIME que o método envia ao cliente |
 {: .fs-3 }
 
-## Exercícios - Parte 1 📝
+## Exercícios práticos
+
+1. Crie um projeto Quarkus 4 com as extensões `rest` e `rest-jackson`. Suba o serviço e acesse `/produtos`.
+2. Acrescente `GET /produtos/{id}` com `@PathParam` e devolva um `Produto` em JSON.
+3. Acrescente `GET /produtos?categoria=` com `@QueryParam` e liste só os produtos da categoria informada.
+4. Implemente as conversões abaixo.
+5. Implemente o CRUD de tarefas descrito depois das conversões.
+{: .fs-3 }
+
+### Conversões de unidades
 
 Desenvolva um Web Service em Rest utilizando o framework Quarkus que permita
 realizar as seguintes conversões de unidades de medida:
@@ -367,7 +376,7 @@ Certifique-se de implementar corretamente os casos de teste do exercício.
     para obter um exemplo.
 {: .fs-3 }
 
-## Exercícios de Fixação Práticos 📝
+### Lista de tarefas
 
 Desenvolva um microserviço para gerenciar uma lista de tarefas. A API REST do
 serviço deve oferecer as seguintes funcionalidades:
@@ -429,7 +438,7 @@ Deprecated
 <iframe width="560" height="315" src="https://www.youtube.com/embed/2nP7rzaIw5Y" title="XML Web Services" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </center>
 
-Dúvidas na configuração do XML Web Service? seguem os arquivos de configuração [server.xml](server.xml) e [pom.xml](pom.xml) utilizados no vídeo.
+Dúvidas na configuração do XML Web Service? seguem os arquivos de configuração [server.xml](server.xml) e [pom.xml](pom.xml) utilizados no vídeo. Esse `pom.xml` é legado do Open Liberty e não faz parte da trilha Quarkus 4. O projeto externo [pw2-conversion](https://github.com/rpmhubdev/pw2-conversion) também fica em outro repositório; ao usá-lo, atualize-o para Quarkus 4 e as extensões `rest` e `rest-jackson`.
 {: .fs-3 }
 
 ## Referências 📚

@@ -510,6 +510,9 @@ cd pw2/exemplos/store
 ```
 {: .fs-3 }
 
+Os exemplos `exemplos/store`, `exemplos/books` e `exemplos/jwt` estão no Quarkus 4.0.2.1. A propagação do token usa `quarkus-rest-client-oidc-token-propagation`. Um campo `@Claim` do tipo `String` precisa ficar em um bean `@RequestScoped`.
+{: .fs-3 }
+
 ## Exercício de Fixação Prático 🏋️
 
 Antes de partir para o exercício principal, resolva os três exercícios
@@ -551,7 +554,10 @@ aplica essas mesmas ideias em uma arquitetura com múltiplos serviços.
 
 ---
 
-Com base no exercício [anterior](https://pw2.rpmhub.dev/topicos/rest-client/rest-client.html#exercício-de-fixação-), sobre da arquitetura de micro serviços para
+**4) Propagando o token.** No exemplo `exemplos/jwt`, suba `users`, `first` e `second`. Obtenha um token, chame `first` com `Authorization: Bearer <token>` e confirme que `first` repassa o token para `second`.
+{: .fs-3 }
+
+**5) Protegendo a rede de livros.** Com base no exercício [anterior](https://pw2.rpmhub.dev/topicos/rest-client/rest-client.html#exercício-de-fixação-), sobre da arquitetura de micro serviços para
 uma rede social de empréstimo de livros, adicione a segurança por meio de JWT.
 Para isso, crie um serviço "_Users_" que seja responsável por gerar um tokens
 JWT.

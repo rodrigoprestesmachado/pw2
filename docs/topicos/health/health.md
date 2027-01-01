@@ -63,7 +63,7 @@ Para se criar um projeto Quarkus com recursos de Health checks abra um terminal
 de digite (linux, unix):
 {: .fs-3 }
 
-    mvn io.quarkus.platform:quarkus-maven-plugin:2.4.1.Final:create \
+    mvn io.quarkus.platform:quarkus-maven-plugin:4.0.2.1:create \
         -DprojectGroupId=dev.pw2 \
         -DprojectArtifactId=health \
         -Dextensions="smallrye-health"
@@ -234,7 +234,11 @@ Um código de exemplo desse documento pode ser encontrado no Github:
 ```sh
 git clone -b dev https://github.com/rodrigoprestesmachado/pw2
 code pw2/exemplos/books
+code pw2/exemplos/health
 ```
+{: .fs-3 }
+
+Os dois exemplos estão no Quarkus 4.0.2.1. Em produção, a interface `/q/health-ui` é habilitada com `quarkus.smallrye-health.ui.enabled=true`.
 {: .fs-3 }
 
 ## Exercício de Fixação Prático 🏋️

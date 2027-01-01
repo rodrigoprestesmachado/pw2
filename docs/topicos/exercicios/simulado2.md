@@ -10,7 +10,8 @@ nav_order: 2
 
 Este simulado cobre os conteúdos da Segunda Avaliação: JWT, Configuração,
 Health, Métricas, Fault Tolerance, Trace/Log e Hibernate/Panache. Use as
-questões práticas e teóricas para revisar antes da prova. O índice completo dos
+questões práticas e teóricas para revisar antes da prova. O material segue o
+Quarkus 4.0.2.1 e Java 21 ou superior. O índice completo dos
 exercícios de revisão está em
 [Exercícios (2 Avaliação)](exercicios-config-observabilidade-jpa.html).
 {: .fs-3 }
@@ -70,7 +71,8 @@ explique em uma frase quando o circuito abre.
 {: .fs-3 }
 
 **12. (Trace e Log)** Liste as propriedades mínimas do `application.properties`
-para (a) enviar *traces* ao Jaeger via OTLP na porta `4317` e (b) enviar *logs*
+para (a) enviar *traces* ao Jaeger via OTLP HTTP na porta `4318`, com
+`quarkus.otel.traces.sampler.arg=1.0`, e (b) enviar *logs*
 ao Graylog via GELF UDP na porta `12201`.
 {: .fs-3 }
 

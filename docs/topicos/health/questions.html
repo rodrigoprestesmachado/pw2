@@ -64,7 +64,7 @@
 
         # Qual propriedade deve ser configurada como `true` para habilitar o `/q/health-ui` em modo de produção?
         - [ ] `quarkus.smallrye-health.ui.enable`
-        - [x] `quarkus.smallrye-health.ui.enable=true`
+        - [x] `quarkus.smallrye-health.ui.enabled`
         - [ ] `mp.jwt.verify.issuer`
         - [ ] `quarkus.http.ssl-port`
 
@@ -73,6 +73,36 @@
         - [x] O Kubernetes reinicia o container do Pod.
         - [ ] Nada acontece, o probe é apenas informativo.
         - [ ] O Pod é promovido automaticamente a réplica principal.
+
+        # Qual versão do plugin cria o projeto de Health desta página?
+        - [ ] 2.4.1.Final
+        - [x] 4.0.2.1
+        - [ ] 2.9.0
+        - [ ] 3.8.3
+
+        # Qual exemplo desta disciplina mostra um Health Check simples no Quarkus 4?
+        - [ ] `exemplos/metrics`
+        - [x] `exemplos/health`
+        - [ ] `exemplos/hibernate`
+        - [ ] `exemplos/reactive`
+
+        # Qual endpoint agrega liveness e readiness?
+        - [ ] `/q/metrics`
+        - [x] `/q/health`
+        - [ ] `/q/openapi`
+        - [ ] `/hello`
+
+        # Qual é a versão mínima do Java para o exemplo de Health?
+        - [ ] Java 11
+        - [ ] Java 17
+        - [x] Java 21
+        - [ ] Java 8
+
+        # O que um readiness check deve fazer quando um serviço dependente está fora do ar?
+        - [ ] Responder `UP` mesmo assim.
+        - [x] Responder `DOWN`.
+        - [ ] Encerrar a JVM imediatamente.
+        - [ ] Trocar o endpoint para `/q/health/live`.
 
     </div>
 </body>

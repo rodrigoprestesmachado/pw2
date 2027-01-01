@@ -230,7 +230,8 @@ Injeção do cliente REST em uma classe de serviço:
 * Alex Soto Bueno; Jason Porter; [Quarkus Cookbook: Kubernetes-Optimized Java Solutions.](https://www.amazon.com.br/gp/product/B08D364VMD/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=B08D364VMD&linkCode=as2&tag=rpmhub-20&linkId=2f82a4bb959a1797ec9791e0af68d1af) Editora: O'Reilly Media, 2020.
 * <!-- .element: style="margin-bottom:50px; font-size: 25px; color:white" -->
 
-* SmallReye Metrics. Disponível em: [https://quarkus.io/guides/smallrye-metrics](https://quarkus.io/guides/smallrye-metrics)
+* Quarkus REST Client. Disponível em: [https://quarkus.io/guides/rest-client](https://quarkus.io/guides/rest-client)
+* Os exemplos usam Quarkus 4.0.2.1, `rest-client` e Java 21 ou superior
 <!-- .element: style="margin-bottom:50px; font-size: 25px; color:white" -->
 
 <center>

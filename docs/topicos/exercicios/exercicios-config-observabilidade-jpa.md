@@ -46,17 +46,26 @@ página do tópico.
 
 ## Trace e Log 🔍
 
-* [Exercícios de Fixação](../logging/logging.html#colocando-tudo-em-prática-exercícios-de-fixação-) — Jaeger, `traceId` no console, Graylog/GELF e fluxo *log* → `traceId` → *trace*.
-* [Teste seus conhecimentos (quiz teórico)](../logging/logging.html#teste-seus-conhecimentos-) — diferença entre *trace* e *log*, OTLP, GELF, portas e correlação pelo `traceId`.
+* [Exercícios de Fixação](../logging/logging.html#colocando-tudo-em-prática-exercícios-de-fixação-) — Jaeger na porta 4318, `traceId` no console, Graylog/GELF, fluxo *log* → `traceId` → *trace* e amostragem `1.0`.
+* [Teste seus conhecimentos (quiz teórico)](../logging/logging.html#teste-seus-conhecimentos-) — diferença entre *trace* e *log*, OTLP HTTP, GELF, portas e correlação pelo `traceId`.
 {: .fs-3 }
 
 ## Hibernate e Panache 💾
 
 * [Projeto Quarkus e dependências](../jpa/hibernate.html#projeto-quarkus) — extensão `quarkus-hibernate-orm-panache` e JDBC.
 * [Mapeamento objeto relacional](../jpa/hibernate.html#mapeamento-objeto-relacional) — `@Entity`, `PanacheEntity`, relacionamentos *one-to-many* e *many-to-many*.
-* [RESTful Web Service](../jpa/hibernate.html#restful-web-service) — expor entidades Panache via recursos JAX-RS.
+* [RESTful Web Service](../jpa/hibernate.html#restful-web-service) — expor entidades Panache via recursos Jakarta REST.
 * [Criteria](../jpa/hibernate.html#criteria) — consultas com a API Criteria.
+* [Colocando tudo em prática](../jpa/hibernate.html#colocando-tudo-em-prática-) — cinco exercícios com `exemplos/hibernate`.
+* [Teste seus conhecimentos (quiz teórico)](../jpa/hibernate.html#teste-seus-conhecimentos-) — `jakarta.*`, schema do Quarkus 4, Panache e MySQL 8.4.
 * [Projeto prático (Codespaces / repositório)](../jpa/hibernate.html#como-implementar-) — exemplo completo de *chat* com Hibernate/Panache para praticar.
+{: .fs-3 }
+
+## Programação Reativa ⚡
+
+* [Exemplo executável](../reactive/reactive.html#exemplo-executável) — `exemplos/reactive` no Quarkus 4.
+* [Colocando tudo em prática](../reactive/reactive.html#colocando-tudo-em-prática-) — cinco exercícios com Mutiny e Hibernate Reactive.
+* [Teste seus conhecimentos (quiz teórico)](../reactive/reactive.html#teste-seus-conhecimentos-) — `Uni`, `Multi`, Vert.x 5 e `quarkus-rest`.
 {: .fs-3 }
 
 ## Simulado

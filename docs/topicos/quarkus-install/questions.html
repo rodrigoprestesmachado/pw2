@@ -14,52 +14,95 @@
 <body>
     <div class="quizdown">
 
-        ## Qual a versão mínima do JDK necessária para instalar o Quarkus?
-        - [ ] JDK 8
-        - [ ] JDK 9
-        - [ ] JDK 10
-        - [x] JDK 11
+        ## Qual é a versão mínima do Java exigida pelo Quarkus 4?
+        - [ ] Java 11
+        - [ ] Java 17
+        - [x] Java 21
+        - [ ] Java 25
 
-        # Qual ferramenta é recomendada para gerenciar versões do Java na sua
-        máquina?
+        # Qual versão do Java é recomendada nesta disciplina?
+        - [ ] Java 11
+        - [ ] Java 17
+        - [ ] Java 21
+        - [x] Java 25
+
+        # Qual ferramenta é recomendada para gerenciar versões do Java?
         - [ ] Homebrew
         - [x] SDKMAN
         - [ ] apt-get
         - [ ] npm
 
-        # Qual comando é utilizado para verificar a versão do Java instalada na
-        sua máquina?
+        # Qual comando mostra a versão do Java em uso?
         - [x] `java -version`
         - [ ] `javac -version`
         - [ ] `mvn -version`
         - [ ] `quarkus --version`
 
-        # Depois de configurar o projeto no site do Quarkus, qual comando é
-        utilizado para compilar e rodar a aplicação em modo de desenvolvimento?
+        # Qual comando mostra a versão do compilador Java?
+        - [ ] `java -version`
+        - [x] `javac -version`
+        - [ ] `mvn -version`
+        - [ ] `quarkus version`
+
+        # Qual site gera um projeto Quarkus inicial pelo navegador?
+        - [ ] https://maven.apache.org
+        - [x] https://code.quarkus.io
+        - [ ] https://sdkman.io
+        - [ ] https://start.spring.io
+
+        # Qual comando sobe a aplicação em modo de desenvolvimento com o wrapper?
         - [ ] `mvn compile`
         - [ ] `mvn install`
-        - [x] `./mvnw compile quarkus:dev`
+        - [x] `./mvnw quarkus:dev`
         - [ ] `java -jar target/quarkus-app.jar`
 
-        # Qual é a porta padrão que o Quarkus utiliza para rodar a aplicação
-        localmente?
+        # Qual é a porta HTTP padrão do Quarkus em desenvolvimento?
         - [ ] 3000
         - [x] 8080
         - [ ] 9090
         - [ ] 8000
 
-        # Qual é a extensão do Visual Studio Code que facilita o desenvolvimento
-        com Quarkus?
+        # Para que serve o Maven Wrapper (`mvnw`)?
+        - [ ] Substituir o Java
+        - [x] Executar o Maven sem instalá-lo previamente na máquina
+        - [ ] Publicar a aplicação no Kubernetes
+        - [ ] Gerar o certificado HTTPS
+
+        # Qual extensão do VSCode facilita o desenvolvimento com Quarkus?
         - [ ] Java Extension Pack
         - [ ] Maven for Java
-        - [x] Quarkus Extension
-        - [ ] Docker Extension
+        - [x] Quarkus
+        - [ ] Docker
 
-        # Qual comando é utilizado para instalar o Quarkus CLI via SDKMAN?
+        # Qual comando instala o Quarkus CLI pelo SDKMAN?
         - [ ] `sdk install java`
         - [ ] `sdk install maven`
         - [x] `sdk install quarkus`
         - [ ] `sdk install gradle`
+
+        # Qual comando mostra a versão do Quarkus CLI?
+        - [ ] `java -version`
+        - [ ] `mvn -version`
+        - [x] `quarkus --version`
+        - [ ] `sdk version`
+
+        # Qual comando atualiza um projeto para o Quarkus 4?
+        - [ ] `quarkus update --stream=3.8`
+        - [x] `quarkus update --stream=4.0`
+        - [ ] `mvn quarkus:outdated`
+        - [ ] `sdk upgrade java`
+
+        # O que deve ser feito com o Quarkus CLI antes de migrar um projeto antigo?
+        - [ ] Remover o CLI
+        - [x] Atualizar o CLI
+        - [ ] Trocar o Maven pelo Gradle
+        - [ ] Desinstalar o Java 21
+
+        # Qual comando sobe o projeto pelo Quarkus CLI?
+        - [ ] `quarkus build`
+        - [x] `quarkus dev`
+        - [ ] `quarkus version`
+        - [ ] `quarkus update`
 
     </div>
 </body>

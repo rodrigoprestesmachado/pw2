@@ -98,11 +98,11 @@ Em um projeto existente:
 ```
 <!-- .element: style="margin-bottom:30px; font-size: 18px; font-family: arial; color:black; background-color: #F2FAF3;" -->
 
-Criando do zero (Quarkus 3.40.1.2 LTS):
+Criando do zero (Quarkus 4.0.2.1):
 <!-- .element: style="margin-bottom:10px; font-size: 22px; color:white" -->
 
 ```sh
-mvn io.quarkus.platform:quarkus-maven-plugin:3.40.1.2:create \
+mvn io.quarkus.platform:quarkus-maven-plugin:4.0.2.1:create \
     -DprojectGroupId=dev.pw2 \
     -DprojectArtifactId=fault-tolerance \
     -Dextensions='rest,smallrye-fault-tolerance' \
@@ -582,11 +582,14 @@ k6 run k6.js
 * Projeto Quarkus novo, código de partida pronto
 <!-- .element: style="margin-bottom:25px; font-size: 25px; color:white" -->
 
-* Um exercício por anotação + um combinado
+* Cinco exercícios progressivos, do Retry à combinação das anotações
 <!-- .element: style="margin-bottom:25px; font-size: 25px; color:white" -->
 
-* Ordem: Retry → Fallback → Timeout → Bulkhead → CircuitBreaker → combinação
+* Ordem: Retry → Fallback → Timeout → Bulkhead → CircuitBreaker e combinação
 <!-- .element: style="margin-bottom:25px; font-size: 25px; color:white" -->
+
+* SmallRye Fault Tolerance 7: métodos protegidos não aceitam `@Blocking` nem `@NonBlocking`
+<!-- .element: style="margin-bottom:25px; font-size: 22px; color:white" -->
 
 * Detalhes na página:
 <!-- .element: style="margin-bottom:20px; font-size: 25px; color:white" -->

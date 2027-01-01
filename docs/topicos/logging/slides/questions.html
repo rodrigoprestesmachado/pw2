@@ -44,9 +44,9 @@
         - [x] `16686`
         - [ ] `12201`
 
-        # A propriedade `quarkus.otel.exporter.otlp.traces.endpoint=http://localhost:4317` aponta para quê?
+        # A propriedade `quarkus.otel.exporter.otlp.traces.endpoint=http://localhost:4318` aponta para quê?
         - [ ] A interface web do Graylog.
-        - [x] O receptor OTLP gRPC do Jaeger.
+        - [x] O receptor OTLP HTTP do Jaeger.
         - [ ] O *input* GELF UDP do Graylog.
         - [ ] O endpoint `/q/metrics` do Quarkus.
 
@@ -97,6 +97,12 @@
         - [ ] Para criar automaticamente o *input* GELF no Graylog.
         - [x] Para imprimir o identificador do *trace* junto com cada *log* e facilitar a correlação.
         - [ ] Para trocar a porta da UI do Jaeger de `16686` para `9000`.
+
+        # Qual valor de `quarkus.otel.traces.sampler.arg` a aula usa para ver todos os traces?
+        - [ ] `0.1`
+        - [x] `1.0`
+        - [ ] `4318`
+        - [ ] `0`
 
     </div>
 </body>

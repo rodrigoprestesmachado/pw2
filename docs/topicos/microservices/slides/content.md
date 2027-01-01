@@ -52,6 +52,33 @@ executando um processo de negócio específico.
 
 
 <!-- .slide: data-background="#21093D" data-transition="convex" -->
+## Coreografia e orquestração
+<!-- .element: style="margin-bottom:50px; font-size: 50px; color:white; font-family: Marker Felt;" -->
+
+* Coreografia: cada serviço coordena as próprias ações
+<!-- .element: style="margin-bottom:30px; font-size: 25px; color:white" -->
+
+* Orquestração: um serviço central coordena os demais
+<!-- .element: style="margin-bottom:30px; font-size: 25px; color:white" -->
+
+
+
+<!-- .slide: data-background="#21093D" data-transition="convex" -->
+## Eclipse MicroProfile e Quarkus 4
+<!-- .element: style="margin-bottom:50px; font-size: 50px; color:white; font-family: Marker Felt;" -->
+
+* MicroProfile reúne especificações Java para micro serviços
+<!-- .element: style="margin-bottom:30px; font-size: 25px; color:white" -->
+
+* Os exemplos usam Quarkus 4.0.2.1 e Java 21 ou superior
+<!-- .element: style="margin-bottom:30px; font-size: 25px; color:white" -->
+
+* `library/catalog` e `library/loans` são dois serviços independentes
+<!-- .element: style="margin-bottom:30px; font-size: 25px; color:white" -->
+
+
+
+<!-- .slide: data-background="#21093D" data-transition="convex" -->
 ## Referências
 <!-- .element: style="margin-bottom:50px; font-size: 50px; color:white; font-family: Marker Felt;" -->
 

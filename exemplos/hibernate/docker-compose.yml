@@ -3,7 +3,7 @@ volumes:
   database:
 services:
   db:
-    image: mysql:latest
+    image: mysql:8.4
     container_name: hibernate
     ports:
       - 3306:3306

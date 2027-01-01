@@ -66,7 +66,7 @@ tolerância a falhas:
 {: .fs-3 }
 
 ```sh
-mvn io.quarkus.platform:quarkus-maven-plugin:3.40.1.2:create \
+mvn io.quarkus.platform:quarkus-maven-plugin:4.0.2.1:create \
     -DprojectGroupId=dev.pw2 \
     -DprojectArtifactId=fault-tolerance \
     -Dextensions='rest,smallrye-fault-tolerance' \
@@ -78,7 +78,9 @@ code fault-tolerance
 
 Note que a extensão `quarkus-smallrye-fault-tolerance` é a peça-chave: é ela
 que disponibiliza todas as anotações que veremos a seguir. A extensão `rest`
-traz o suporte a endpoints Jakarta REST no Quarkus atual.
+traz o suporte a endpoints Jakarta REST no Quarkus 4.0.2.1. No SmallRye Fault
+Tolerance 7, métodos protegidos pelas anotações deste tópico não aceitam
+`@Blocking` nem `@NonBlocking`.
 {: .fs-3 }
 
 ## 1. Retry: "Se não deu certo, tenta de novo" 🔄
@@ -545,7 +547,7 @@ tolerância a falhas.
 ### Criando o projeto
 
 ```sh
-mvn io.quarkus.platform:quarkus-maven-plugin:3.40.1.2:create \
+mvn io.quarkus.platform:quarkus-maven-plugin:4.0.2.1:create \
     -DprojectGroupId=dev.pw2 \
     -DprojectArtifactId=banco-fault-tolerance \
     -Dextensions='rest,smallrye-fault-tolerance' \
@@ -836,19 +838,14 @@ slots estão ocupadas. As demais falham com `BulkheadException` (HTTP 500). A
 taxa de erro no k6 sobe claramente acima de zero.
 {: .fs-3 }
 
-### Exercício 5: `@CircuitBreaker` ⚡
+### Exercício 5: `@CircuitBreaker` e combinação das anotações ⚡
 
-**Objetivo:** isolar o core quando a taxa de falhas na janela fica alta demais.
+**Objetivo:** isolar o core quando a taxa de falhas fica alta e, em seguida,
+proteger a transferência com timeout, retry, circuit breaker e fallback.
 {: .fs-3 }
 
-**Código de partida (trecho):** o método `saldoCircuito`.
-{: .fs-3 }
-
-**Implemente:** anote `saldoCircuito` com
+**Parte A.** Anote `saldoCircuito` com
 `@CircuitBreaker(requestVolumeThreshold = 4, failureRatio = 0.5, delay = 5000)`.
-{: .fs-3 }
-
-**Teste:**
 {: .fs-3 }
 
 ```sh
@@ -860,23 +857,12 @@ done
 ```
 
 **Resultado esperado:** as duas primeiras respostas trazem saldo `2200.00`; as
-duas seguintes falham com `RuntimeException` (falha intermitente). A partir daí
-aparece `CircuitBreakerOpenException` (o disjuntor abriu porque 50% das 4
-chamadas da janela falharam). Sem novas chamadas bem-sucedidas, o isolamento
-permanece pelos próximos 5 segundos (`delay`).
+duas seguintes falham com `RuntimeException`. A partir daí aparece
+`CircuitBreakerOpenException`. O isolamento permanece pelos próximos 5 segundos
+(`delay`).
 {: .fs-3 }
 
-### Exercício 6: combinando anotações 🎯
-
-**Objetivo:** proteger a transferência com timeout, retry, circuit breaker e
-fallback.
-{: .fs-3 }
-
-**Código de partida (trecho):** o método `transferir` e o auxiliar
-`transferenciaAgendada`.
-{: .fs-3 }
-
-**Implemente:** anote `transferir` com:
+**Parte B.** Anote `transferir` com:
 {: .fs-3 }
 
 ```java
@@ -885,9 +871,6 @@ fallback.
 @CircuitBreaker(requestVolumeThreshold = 4, failureRatio = 0.5, delay = 5000)
 @Fallback(fallbackMethod = "transferenciaAgendada")
 ```
-
-**Teste:**
-{: .fs-3 }
 
 ```sh
 curl -i "http://localhost:8080/banco/transferir?origem=111&destino=222&valor=50"
@@ -899,7 +882,7 @@ Nos logs: quatro tentativas de `transferir` e depois
 `Fallback de transferencia acionado`.
 {: .fs-3 }
 
-💡 Se os seis exercícios acima funcionaram, você já pratica as cinco anotações
+💡 Se os cinco exercícios acima funcionaram, você já pratica as cinco anotações
 isoladamente e em combinação. O desafio abaixo é opcional e usa a arquitetura
 de livros da disciplina.
 {: .fs-3 }
