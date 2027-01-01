@@ -23,7 +23,7 @@ import rpmhub.pw2.dev.controllers.ProductController;
 /**
  * Frameworks and Drivers layer of Clean Architecture
  */
-@Path("/product ")
+@Path("/product")
 public class ProductWS {
 
     // Clean architecture - Interface and Adapters

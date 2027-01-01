@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/quizdown@latest/public/build/quizdown.js">
+    </script>
+    <script>quizdown.init();</script>
+    <title>Programação Reativa</title>
+</head>
+
+<body>
+    <div class="quizdown">
+
+        # O que caracteriza o modelo reativo no Quarkus?
+        - [ ] Uma thread bloqueada por requisição até o banco responder.
+        - [x] Processamento assíncrono, não bloqueante e orientado a eventos.
+        - [ ] Uso obrigatório de servlets.
+        - [ ] Desligar o event loop.
+
+        # Qual motor reativo o Quarkus 4 usa?
+        - [ ] Tomcat
+        - [x] Vert.x 5
+        - [ ] Jetty 9
+        - [ ] Netty 3
+
+        # O que mudou na API direta do Vert.x 5?
+        - [ ] Os event loops foram removidos.
+        - [x] Os callbacks foram removidos.
+        - [ ] O Mutiny foi removido.
+        - [ ] O HTTP deixou de existir.
+
+        # Qual tipo Mutiny representa um único resultado futuro?
+        - [ ] `Multi<T>`
+        - [x] `Uni<T>`
+        - [ ] `List<T>`
+        - [ ] `Optional<T>`
+
+        # Qual tipo Mutiny representa um fluxo de vários elementos?
+        - [ ] `Uni<T>`
+        - [x] `Multi<T>`
+        - [ ] `Future<T>`
+        - [ ] `Stream` bloqueante
+
+        # Qual operador reage a um item bem-sucedido?
+        - [ ] `onFailure`
+        - [x] `onItem`
+        - [ ] `await`
+        - [ ] `subscribeOn`
+
+        # Qual operador transforma o item emitido em outro valor?
+        - [ ] `invoke`
+        - [x] `transform`
+        - [ ] `call`
+        - [ ] `persist`
+
+        # Qual extensão o exemplo reativo usa no lugar de RESTEasy Classic?
+        - [ ] `quarkus-resteasy`
+        - [x] `quarkus-rest`
+        - [ ] `quarkus-smallrye-metrics`
+        - [ ] `quarkus-undertow`
+
+        # Qual extensão fornece Panache reativo?
+        - [ ] `quarkus-hibernate-orm`
+        - [x] `quarkus-hibernate-reactive-panache`
+        - [ ] `quarkus-jdbc-mysql`
+        - [ ] `quarkus-smallrye-health`
+
+        # Qual propriedade define o schema no exemplo reativo?
+        - [ ] `quarkus.hibernate-orm.database.generation`
+        - [x] `quarkus.hibernate-orm.schema-management.strategy`
+        - [ ] `quarkus.http.port`
+        - [ ] `quarkus.log.level`
+
+        # Qual série do Hibernate Reactive acompanha o Quarkus 4?
+        - [ ] 3.0
+        - [ ] 4.0
+        - [x] 5.1
+        - [ ] 1.0
+
+        # Qual é a versão mínima do Java para o exemplo reativo?
+        - [ ] Java 11
+        - [ ] Java 17
+        - [x] Java 21
+        - [ ] Java 8
+
+        # Qual endpoint do exemplo devolve `Hello from Quarkus REST`?
+        - [ ] `/product/create`
+        - [x] `/hello`
+        - [ ] `/q/metrics`
+        - [ ] `/user/list`
+
+        # Por que o endpoint de produto devolve `Uni<Response>`?
+        - [ ] Para bloquear a thread até o JSON ficar pronto.
+        - [x] Para a thread do event loop seguir livre enquanto o banco responde.
+        - [ ] Para desligar o Mutiny.
+        - [ ] Para usar apenas JDBC bloqueante.
+
+        # Qual versão do Quarkus o exemplo `exemplos/reactive` usa?
+        - [ ] 2.4.1
+        - [ ] 3.0.3
+        - [x] 4.0.2.1
+        - [ ] 3.34.1
+
+    </div>
+</body>
+
+</html>
