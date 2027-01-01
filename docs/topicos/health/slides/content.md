@@ -161,6 +161,21 @@ public class MyReadinessCheck implements HealthCheck {
 
 
 <!-- .slide: data-background="#21093D" data-transition="convex" -->
+## Quarkus 4
+<!-- .element: style="margin-bottom:50px; font-size: 50px; color:white; font-family: Marker Felt;" -->
+
+* Crie o projeto com o plugin 4.0.2.1
+<!-- .element: style="margin-bottom:40px; font-size: 25px; color:white" -->
+
+* Exemplos: `exemplos/books` e `exemplos/health`
+<!-- .element: style="margin-bottom:40px; font-size: 25px; color:white" -->
+
+* Em produção, habilite a UI com `quarkus.smallrye-health.ui.enabled=true`
+<!-- .element: style="margin-bottom:40px; font-size: 25px; color:white" -->
+
+
+
+<!-- .slide: data-background="#21093D" data-transition="convex" -->
 ## Referências
 <!-- .element: style="margin-bottom:50px; font-size: 50px; color:white; font-family: Marker Felt;" -->
 
