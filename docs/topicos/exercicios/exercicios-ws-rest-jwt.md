@@ -15,13 +15,13 @@ diretamente para a seção correspondente na página do tópico.
 
 ## Web Services 🌐
 
-* [Exercícios - Parte 1](../webservices/webservices.html#exercícios---parte-1-) — conversão de unidades (km/h para milhas, nós para km/h).
-* [Exercícios de Fixação Práticos](../webservices/webservices.html#exercícios-de-fixação-práticos-) — microserviço de gerenciamento de tarefas.
-* [Teste seus conhecimentos (quiz teórico)](../webservices/webservices.html#teste-seus-conhecimentos-) — anotações JAX-RS, verbos HTTP e códigos de status.
+* [Exercícios práticos](../webservices/webservices.html#exercícios-práticos) — projeto Quarkus 4, parâmetros, conversão de unidades e lista de tarefas.
+* [Teste seus conhecimentos (quiz teórico)](../webservices/webservices.html#teste-seus-conhecimentos-) — anotações Jakarta REST, verbos HTTP e códigos de status.
 {: .fs-3 }
 
 ## Rest Client 🌐
 
+* [Exercícios práticos](../rest-client/rest-client.html#exercícios-práticos) — projeto cliente, serviço remoto e checkout da loja.
 * [Exercício de Fixação](../rest-client/rest-client.html#exercício-de-fixação-) — rede social de empréstimo de livros com dois microserviços (catálogo e empréstimos).
 * [Teste seus conhecimentos (quiz teórico)](../rest-client/rest-client.html#teste-seus-conhecimentos-) — MicroProfile Rest Client, `@RegisterRestClient` e injeção de dependência.
 {: .fs-3 }

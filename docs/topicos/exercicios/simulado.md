@@ -8,6 +8,10 @@ nav_order: 1
 
 # Simulado: Primeira Avaliação
 
+Este simulado usa o Quarkus 4.0.2.1 e Java 21 ou superior. As extensões REST
+são `rest`, `rest-jackson`, `rest-client` e `rest-client-jackson`.
+{: .fs-3 }
+
 O índice completo dos exercícios de revisão está em
 [Exercícios (1 Avaliação)](exercicios-ws-rest-jwt.html).
 {: .fs-3 }
